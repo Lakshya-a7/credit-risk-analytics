@@ -1,0 +1,111 @@
+{
+  "n_train": 21000,
+  "n_test": 9000,
+  "default_rate": 0.2212,
+  "scorecard_features": [
+    "status_latest",
+    "max_delinquency_6m",
+    "pay_ratio_latest",
+    "limit_bal",
+    "log_avg_payment",
+    "pay_ratio_avg_5m",
+    "util_avg_6m",
+    "util_trend_6m",
+    "min_pay_months_5m",
+    "education"
+  ],
+  "gbm_params": {
+    "l2_regularization": 0.0,
+    "learning_rate": 0.03,
+    "max_iter": 300,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 200
+  },
+  "gbm_cv_auc": 0.7865212739805953,
+  "performance": {
+    "Rule baseline": {
+      "AUC": 0.6833310175429897,
+      "Gini": 0.3666620350859795,
+      "KS": 0.3598776173476893,
+      "Brier": NaN,
+      "PSI train\u2192test": NaN
+    },
+    "WoE scorecard": {
+      "AUC": 0.7618059266413514,
+      "Gini": 0.5236118532827028,
+      "KS": 0.40211877976504196,
+      "Brier": 0.13911627403062982,
+      "PSI train\u2192test": 0.0008399503771464281
+    },
+    "Gradient boosting": {
+      "AUC": 0.7795607054401391,
+      "Gini": 0.5591214108802782,
+      "KS": 0.43422401806846744,
+      "Brier": 0.13481307667276815,
+      "PSI train\u2192test": 0.0006097627138316678
+    }
+  },
+  "auc_tests": {
+    "scorecard_vs_rule": {
+      "auc_diff": 0.07847490909836163,
+      "ci_low": 0.06722212807236429,
+      "ci_high": 0.08982877632854429,
+      "p_value": 0.0005
+    },
+    "gbm_vs_scorecard": {
+      "auc_diff": 0.01775477879878773,
+      "ci_low": 0.012074077767049963,
+      "ci_high": 0.023409620248013678,
+      "p_value": 0.0005
+    }
+  },
+  "policy": {
+    "lgd": 0.65,
+    "prevent_rate": 0.25,
+    "contact_cost": 150.0,
+    "good_revenue_loss": 0.03
+  },
+  "cutoffs": {
+    "WoE scorecard": 0.1777940420716815,
+    "Gradient boosting": 0.16836249843961945
+  },
+  "impact": {
+    "Rule baseline": {
+      "flagged": 935,
+      "share_flagged": 0.10388888888888889,
+      "defaulters_caught": 0.32395781014565544,
+      "precision": 0.6898395721925134,
+      "net_benefit_NT$": 6032468.2700000005,
+      "net_benefit_pct_of_expected_loss": 0.09271986667543124
+    },
+    "WoE scorecard": {
+      "flagged": 3210,
+      "share_flagged": 0.3566666666666667,
+      "defaulters_caught": 0.6609743847312908,
+      "precision": 0.40996884735202493,
+      "net_benefit_NT$": 7430044.357500001,
+      "net_benefit_pct_of_expected_loss": 0.11420080328411578
+    },
+    "Gradient boosting": {
+      "flagged": 3890,
+      "share_flagged": 0.43222222222222223,
+      "defaulters_caught": 0.742340532395781,
+      "precision": 0.37994858611825194,
+      "net_benefit_NT$": 7910930.6675,
+      "net_benefit_pct_of_expected_loss": 0.12159209198280296
+    }
+  },
+  "test_expected_loss_NT$": 65061226.75,
+  "permutation_importance": {
+    "status_latest": 0.017239025178146926,
+    "log_avg_payment": 0.012971117926230935,
+    "log_avg_bill": 0.012498023098521794,
+    "max_delinquency_6m": 0.012050818782968254,
+    "months_since_late": 0.006443584516685541,
+    "util_latest": 0.00471287579669939,
+    "months_late_6m": 0.004674229925662821,
+    "limit_bal": 0.00439672204474999,
+    "util_max_6m": 0.0031291260092588535,
+    "util_trend_6m": 0.002675644337312222
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "series": "FRED REVOLNS ($bn, NSA)",
+  "last_obs": "2026-09-01",
+  "last_value_bn": 1323.15231,
+  "sarima_order": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      12
+    ]
+  ],
+  "backtest_origins": 10,
+  "horizon": 12,
+  "backtest": {
+    "SARIMA": {
+      "MAPE": 0.030960676809966486,
+      "MASE": 0.7036071409027416
+    },
+    "ETS (damped)": {
+      "MAPE": 0.0314432553970147,
+      "MASE": 0.7229253795451294
+    },
+    "Seasonal naive": {
+      "MAPE": 0.07056031138309854,
+      "MASE": 1.6515141951790735
+    },
+    "Prophet": {
+      "MAPE": 0.10955699751342587,
+      "MASE": 2.5630183412230547
+    }
+  },
+  "best_model": "SARIMA",
+  "final_model": "SARIMA",
+  "forecast_end": "2027-09-01",
+  "forecast_end_bn": 1375.1081186456888,
+  "growth_vs_last_obs": 0.03926668778267017
+}
